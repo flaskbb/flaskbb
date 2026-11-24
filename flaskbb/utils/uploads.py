@@ -10,6 +10,7 @@ A few helpers that are used by flaskbb
 
 import logging
 import os
+import shutil
 import uuid
 from pathlib import Path
 
@@ -64,7 +65,8 @@ def delete_avatar_file(filename: str | None):
 def get_attachment_upload_path() -> str:
     upload_path = current_app.config["ATTACHMENT_UPLOAD_PATH"]
     if upload_path is None:
-        return os.path.join(current_app.static_folder or "static", "uploads", "attachments")
+        # not below the static folder, which is served without any access check
+        return os.path.join(current_app.instance_path, "uploads", "attachments")
     return upload_path
 
 
@@ -161,6 +163,43 @@ def create_upload_directory(app: Flask):
 
             logger.info(f"Creating upload path: {upload_path}")
             os.makedirs(upload_path, exist_ok=True)
+
+        move_attachments_out_of_static(app)
+
+
+def move_attachments_out_of_static(app: Flask):
+    """Moves the attachments FlaskBB 3.0.0 and 3.0.1 stored below the static
+    folder by default to the attachment upload path.
+    """
+    legacy_root = Path(app.static_folder or "static", "uploads", "attachments")
+    if app.config["ATTACHMENT_UPLOAD_PATH"] is not None or not legacy_root.is_dir():
+        return
+
+    upload_root = Path(get_attachment_upload_path())
+    moved = 0
+    for legacy_file in legacy_root.glob("*/*"):
+        target = upload_root / legacy_file.parent.name / legacy_file.name
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(legacy_file, target)
+            moved += 1
+        except FileNotFoundError:
+            # another worker that starts at the same time was faster
+            continue
+        except OSError:
+            logger.exception(
+                f"Could not move {legacy_file} to {target}. Move it by hand - "
+                "everything below the static folder is served without an access check."
+            )
+
+    for directory in (*legacy_root.iterdir(), legacy_root):
+        try:
+            directory.rmdir()
+        except OSError:
+            pass
+
+    if moved:
+        logger.warning(f"Moved {moved} attachments from {legacy_root} to {upload_root}.")
 
 
 def get_image_info(file: FileStorage):

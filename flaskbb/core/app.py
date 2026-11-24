@@ -108,6 +108,7 @@ class AppConfig(TypedDict, extra_items=Any):  # type: ignore[call-arg]
     AVATAR_EXTENSIONS: list[str]
     AVATAR_UPLOAD_PATH: str | None
     ATTACHMENT_UPLOAD_PATH: str | None
+    ATTACHMENT_ACCEL_REDIRECT: str | None
 
     # Set by configure_app() rather than by DefaultConfig
     CONFIG_PATH: object

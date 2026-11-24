@@ -308,7 +308,10 @@ class DefaultConfig:
     # Uploads
     AVATAR_EXTENSIONS = ["jpg", "png", "gif"]
     AVATAR_UPLOAD_PATH: str | None = None  # defaults to static_folder/uploads/avatar
-    ATTACHMENT_UPLOAD_PATH: str | None = None  # defaults to static_folder/uploads/attachments
+    ATTACHMENT_UPLOAD_PATH: str | None = None  # defaults to instance_path/uploads/attachments
+    # The internal nginx location that serves ATTACHMENT_UPLOAD_PATH, for example
+    # "/_attachments/". FlaskBB still checks the access, nginx sends the file.
+    ATTACHMENT_ACCEL_REDIRECT: str | None = None
 
     # Hard request size cap enforced by Flask before the view runs.
     # Per-file/per-post attachment limits are runtime settings
