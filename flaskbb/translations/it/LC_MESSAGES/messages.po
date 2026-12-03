@@ -8,24 +8,29 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-10-15 20:25+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-03 09:58+0000\n"
+"Last-Translator: \"Lorenzo L. Ancora\" "
+"<lorenzoancora@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Italian <https://hosted.weblate.org/projects/flaskbb/flaskbb/"
+"it/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 "Language: it\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: flaskbb/app.py:510
 #, python-format
 msgid "The upload is too large. A request cannot be bigger than %(size)s."
 msgstr ""
+"L'upload è troppo grande. Una richiesta non può essere più grande di %(size)"
+"s."
 
 #: flaskbb/app.py:514
 msgid "The upload is too large."
-msgstr ""
+msgstr "L'upload è troppo grande."
 
 #: flaskbb/app.py:536
 #, python-format
@@ -33,71 +38,73 @@ msgid ""
 "The migrations of %(plugins)s have not been applied yet. Apply them with "
 "'flaskbb plugins install --migrations-only <plugin>'."
 msgstr ""
+"Le migrazioni di %(plugins)s non sono ancora state applicate. Applicale con "
+"'flaskbb plugins install --migrations-only <plugin>'."
 
 #: flaskbb/app.py:543
 msgid "This page is currently unavailable."
-msgstr ""
+msgstr "Questa pagina non è disponibile al momento."
 
 #: flaskbb/deprecation.py:78
 #, python-format
 msgid "%(name)s is deprecated and will be removed in version %(version)s."
-msgstr ""
+msgstr "%(name)s è deprecato e sarà rimosso nella versione %(version)s."
 
 #: flaskbb/email.py:59
 msgid "Password Recovery Confirmation"
-msgstr ""
+msgstr "Conferma Recupero Password"
 
 #: flaskbb/email.py:75 flaskbb/templates/auth/account_activation.html:2
 #: flaskbb/templates/auth/account_activation.html:8
 msgid "Account Activation"
-msgstr ""
+msgstr "Attivazione Account"
 
 #: flaskbb/markup.py:296
 msgid "Quote"
-msgstr ""
+msgstr "Cita"
 
 #: flaskbb/markup.py:312
 msgid "Show full quote"
-msgstr ""
+msgstr "Mostra citazione completa"
 
 #: flaskbb/markup.py:321
 #, python-format
 msgid "%(author)s wrote:"
-msgstr ""
+msgstr "%(author)s ha scritto:"
 
 #: flaskbb/markup.py:327
 msgid "Go to quoted post"
-msgstr ""
+msgstr "Vai al post citato"
 
 #: flaskbb/auth/forms.py:36 flaskbb/management/forms.py:67
 msgid "You can only use letters, numbers or dashes."
-msgstr ""
+msgstr "Puoi usare solo lettere, numeri o trattini."
 
 #: flaskbb/auth/forms.py:42
 msgid "Username or Email address"
-msgstr ""
+msgstr "Nome utente o Indirizzo email"
 
 #: flaskbb/auth/forms.py:43
 msgid "Please enter your username or email address."
-msgstr ""
+msgstr "Inserisci nome utente e password."
 
 #: flaskbb/auth/forms.py:47 flaskbb/auth/forms.py:75 flaskbb/auth/forms.py:97
 #: flaskbb/auth/forms.py:129 flaskbb/user/forms.py:109
 msgid "Password"
-msgstr ""
+msgstr "Password"
 
 #: flaskbb/auth/forms.py:48 flaskbb/auth/forms.py:98 flaskbb/user/forms.py:110
 msgid "Please enter your password."
-msgstr ""
+msgstr "Inserisci la password."
 
 #: flaskbb/auth/forms.py:51
 msgid "Remember me"
-msgstr ""
+msgstr "Ricordami"
 
 #: flaskbb/auth/forms.py:53 flaskbb/templates/auth/login.html:2
 #: flaskbb/templates/auth/login.html:8 flaskbb/templates/layout.html:94
 msgid "Login"
-msgstr ""
+msgstr "Accedi"
 
 #: flaskbb/auth/forms.py:59 flaskbb/auth/forms.py:143
 #: flaskbb/management/forms.py:142 flaskbb/templates/forum/memberlist.html:46
@@ -105,102 +112,102 @@ msgstr ""
 #: flaskbb/templates/management/users.html:61
 #: flaskbb/templates/search/search_result.html:76
 msgid "Username"
-msgstr ""
+msgstr "Nome utente"
 
 #: flaskbb/auth/forms.py:61
 msgid "A valid username is required"
-msgstr ""
+msgstr "È richiesto un nome utente valido"
 
 #: flaskbb/auth/forms.py:67 flaskbb/auth/forms.py:107 flaskbb/auth/forms.py:121
 #: flaskbb/auth/forms.py:151 flaskbb/management/forms.py:150
 msgid "Email address"
-msgstr ""
+msgstr "Indirizzo email"
 
 #: flaskbb/auth/forms.py:69 flaskbb/auth/forms.py:109 flaskbb/auth/forms.py:123
 #: flaskbb/auth/forms.py:153 flaskbb/management/forms.py:152
 #: flaskbb/user/forms.py:80
 msgid "A valid email address is required."
-msgstr ""
+msgstr "È richiesto un indirizzo email valido."
 
 #: flaskbb/auth/forms.py:70 flaskbb/auth/forms.py:154
 #: flaskbb/management/forms.py:153 flaskbb/user/forms.py:81
 #: flaskbb/user/forms.py:89 flaskbb/user/forms.py:94
 msgid "Invalid email address."
-msgstr ""
+msgstr "Indirizzo email non valido."
 
 #: flaskbb/auth/forms.py:78 flaskbb/auth/forms.py:132
 msgid "Passwords must match."
-msgstr ""
+msgstr "Le password devono corrispondere."
 
 #: flaskbb/auth/forms.py:82 flaskbb/auth/forms.py:136
 msgid "Confirm password"
-msgstr ""
+msgstr "Conferma password"
 
 #: flaskbb/auth/forms.py:84 flaskbb/user/forms.py:56
 msgid "Language"
-msgstr ""
+msgstr "Lingua"
 
 #: flaskbb/auth/forms.py:87
 msgid "I accept the Terms of Service"
-msgstr ""
+msgstr "Accetto i Termini di Servizio"
 
 #: flaskbb/auth/forms.py:88
 msgid "Please accept the TOS."
-msgstr ""
+msgstr "Devi accettare i TDS."
 
 #: flaskbb/auth/forms.py:92 flaskbb/templates/auth/register.html:2
 #: flaskbb/templates/auth/register.html:8 flaskbb/user/plugins.py:110
 msgid "Register"
-msgstr ""
+msgstr "Registrati"
 
 #: flaskbb/auth/forms.py:101 flaskbb/templates/auth/reauth.html:2
 #: flaskbb/templates/auth/reauth.html:8
 msgid "Refresh Login"
-msgstr ""
+msgstr "Aggiorna la Sessione"
 
 #: flaskbb/auth/forms.py:114
 msgid "Request Password"
-msgstr ""
+msgstr "Richiedi Password"
 
 #: flaskbb/auth/forms.py:138
 msgid "Reset password"
-msgstr ""
+msgstr "Reimposta password"
 
 #: flaskbb/auth/forms.py:145 flaskbb/management/forms.py:144
 msgid "A valid username is required."
-msgstr ""
+msgstr "È richiesto un nome utente valido."
 
 #: flaskbb/auth/forms.py:158
 msgid "Send Confirmation Mail"
-msgstr ""
+msgstr "Invia Conferma Email"
 
 #: flaskbb/auth/forms.py:163
 msgid "Email confirmation token"
-msgstr ""
+msgstr "Token di conferma via email"
 
 #: flaskbb/auth/forms.py:164
 msgid "Please enter the token we have sent to you."
-msgstr ""
+msgstr "Inserisci il token che ti abbiamo inviato."
 
 #: flaskbb/auth/forms.py:166
 msgid "Confirm Email"
-msgstr ""
+msgstr "Conferma Email"
 
 #: flaskbb/auth/views.py:82
 msgid "Logged out"
-msgstr ""
+msgstr "Sessione terminata"
 
 #: flaskbb/auth/views.py:117
 msgid "Unrecoverable error while handling login"
-msgstr ""
+msgstr "Errore fatale durante la gestione dell'accesso"
 
 #: flaskbb/auth/views.py:146
 msgid "Reauthenticated."
-msgstr ""
+msgstr "Autenticato di nuovo."
 
 #: flaskbb/auth/views.py:151
 msgid "Unrecoverable error while handling reauthentication"
-msgstr ""
+msgstr "Errore fatale durante la gestione della nuova autenticazione"
 
 #: flaskbb/auth/views.py:195
 msgid "Could not process registration dueto an unrecoverable error"
