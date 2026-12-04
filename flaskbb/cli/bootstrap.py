@@ -9,6 +9,7 @@ Prepares the database before FlaskBB starts, e.g. in a container entrypoint.
 """
 
 import time
+from random import uniform
 
 import click
 import sqlalchemy as sa
@@ -94,7 +95,8 @@ def wait_for_database(timeout: int):
                     f"The database isn't reachable after {timeout}s: {exc}", fg="red"
                 ) from exc
             click.secho("[+] Waiting for the database...", fg="cyan")
-            time.sleep(2)
+            jitter = uniform(0, 0.05)
+            time.sleep(2 + jitter)
 
 
 def is_installed() -> bool:
