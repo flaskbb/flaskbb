@@ -90,7 +90,7 @@ def wait_for_database(timeout: int):
             with db.engine.connect():
                 return
         except OperationalError as exc:
-            tm = time.monotonic() # attempt timestamp
+            tm = time.monotonic()  # attempt timestamp
             if tm >= deadline:
                 raise FlaskBBCLIError(
                     f"The database isn't reachable after {timeout}s: {exc}", fg="red"
