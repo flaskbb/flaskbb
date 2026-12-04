@@ -90,13 +90,15 @@ def wait_for_database(timeout: int):
             with db.engine.connect():
                 return
         except OperationalError as exc:
-            if time.monotonic() >= deadline:
+            tm = time.monotonic() # attempt timestamp
+            if tm >= deadline:
                 raise FlaskBBCLIError(
                     f"The database isn't reachable after {timeout}s: {exc}", fg="red"
                 ) from exc
             click.secho("[+] Waiting for the database...", fg="cyan")
             jitter = uniform(0, 0.05)
-            time.sleep(2 + jitter)
+            wtime = min(2 + jitter, deadline - tm)
+            time.sleep(wtime)
 
 
 def is_installed() -> bool:
