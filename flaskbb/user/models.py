@@ -23,6 +23,7 @@ from sqlalchemy.orm import (
     Mapped,
     mapped_column,
     relationship,
+    selectinload,
     synonym,
     WriteOnlyMapped,
 )
@@ -473,6 +474,7 @@ class User(BaseModel, UserMixin, HasPermissions):
                 Topic.user_id == self.id,
                 Forum.groups.any(Group.id.in_(group_ids)),
             )
+            .options(selectinload(Topic.forum), selectinload(Topic.first_post))
             .order_by(Topic.id.desc())
         )
         if not viewer.permissions.get("viewhidden"):
@@ -497,6 +499,7 @@ class User(BaseModel, UserMixin, HasPermissions):
                 Post.user_id == self.id,
                 Forum.groups.any(Group.id.in_(group_ids)),
             )
+            .options(selectinload(Post.topic))
             .order_by(Post.id.desc())
         )
         if not viewer.permissions.get("viewhidden"):
