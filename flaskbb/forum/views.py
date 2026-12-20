@@ -66,7 +66,7 @@ from flaskbb.utils.helpers import (
     time_utcnow,
 )
 from flaskbb.utils.proxies import current_app, current_user
-from flaskbb.utils.queries import first_or_404, paginate
+from flaskbb.utils.queries import can_view_hidden, first_or_404, paginate
 from flaskbb.utils.requirements import (
     can_access_forum,
     can_delete_post,
@@ -883,6 +883,9 @@ class RawPost(MethodView):
 
     def get(self, post_id: int):
         post = first_or_404(sa.select(Post).where(Post.id == post_id), True)
+        # hiding a topic only hides its first post
+        if post.topic.hidden and not can_view_hidden():
+            abort(404)
         return format_quote(
             username=post.username,
             content=post.content,
