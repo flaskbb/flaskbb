@@ -1,0 +1,17 @@
+# Repospin "Try it live" demo (https://repospin.dev): every visitor gets a private, temporary FlaskBB
+# that is deleted after 10 minutes. SQLite, no Redis/Celery, demo values only (no real secrets).
+type: custom
+base: python
+install: pip install -e .
+start: sh -c 'flaskbb bootstrap && exec flaskbb run --host 0.0.0.0 --port 8080' flaskbb
+env.FLASKBB_SETTINGS: flaskbb.configs.docker.DockerConfig
+env.SECRET_KEY: @random
+env.DATABASE_URI: sqlite:////tmp/flaskbb.sqlite
+env.SEARCH_BACKEND: sql
+env.REDIS_ENABLED: false
+env.AVATAR_UPLOAD_PATH: /tmp/flaskbb/avatars
+env.ATTACHMENT_UPLOAD_PATH: /tmp/flaskbb/attachments
+env.ADMIN_USERNAME: demo
+env.ADMIN_EMAIL: demo@example.org
+env.ADMIN_PASSWORD: demo1234
+login: demo / demo1234
