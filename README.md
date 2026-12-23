@@ -18,7 +18,8 @@
   <a href="https://pypi.org/project/FlaskBB/"><img src="https://img.shields.io/pypi/pyversions/flaskbb.svg" alt="Python Versions"></a>
   <a href="https://github.com/flaskbb/flaskbb/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-BSD--3--Clause-blue.svg" alt="License"></a>
   <a href="https://matrix.to/#/#flaskbb:matrix.org"><img src="https://img.shields.io/badge/[matrix]-%23flaskbb%3Amatrix.org-blue" alt="Matrix"></a>
-</p>
+  <a href="https://repospin.dev/r/flaskbb/flaskbb"><img src="https://repospin.dev/badge.svg" alt="Try it live"></a>
+</p>  
 
 <p align="center">
   <a href="https://flaskbb.com">Website</a> -
