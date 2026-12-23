@@ -5,6 +5,7 @@ base: python
 install: pip install -e .
 start: sh -c 'flaskbb bootstrap && exec flaskbb run --host 0.0.0.0 --port 8080' flaskbb
 env.FLASKBB_SETTINGS: flaskbb.configs.docker.DockerConfig
+env.FLASKBB_INSTANCE_PATH: /tmp/flaskbb/instance
 env.SECRET_KEY: @random
 env.DATABASE_URI: sqlite:////tmp/flaskbb.sqlite
 env.SEARCH_BACKEND: sql
