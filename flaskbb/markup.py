@@ -55,24 +55,33 @@ MENTIONABLE_USERNAME_REGEX = re.compile(MENTIONABLE_USERNAME_PATTERN)
 MENTION_REGEX = re.compile(rf"\B@({MENTIONABLE_USERNAME_PATTERN})")
 
 
-def replace_mention_with_linktag(m: re.Match[str]) -> str:
-    username = m.group(1)
-    url = url_for("user.profile", username=username, _external=False)
-    return f"[{m.group(0)}]({url})"
+def parse_mention(
+    inline: mistune.InlineParser, m: re.Match[str], state: mistune.InlineState
+) -> int:
+    mention = m.group(0)
+    if state.in_link or state.depth >= inline.max_nested_level:
+        inline.process_text(mention, state)
+        return m.end()
 
-
-def process_mentions(md: mistune.Markdown, state: mistune.BlockState):
-    state.process(MENTION_REGEX.sub(replace_mention_with_linktag, state.src))
+    state.append_token(
+        {
+            "type": "link",
+            "children": [{"type": "text", "raw": mention}],
+            "attrs": {"url": url_for("user.profile", username=mention[1:], _external=False)},
+            # like the links of mistune's url plugin, a mention in the text of
+            # another link is turned back into plain text
+            "_autolink": mention,
+        }
+    )
+    return m.end()
 
 
 def plugin_mention(md: mistune.Markdown):
     """
-    Mistune plugin to parse @username mentions and convert them
-    to [@username](/user/username) tags.
-    I couldn't get it to work otherwise. If anyone knows a better way
-    or knows regex better feel free to open a PR :)
+    Mistune plugin that links @username mentions to the profile of the user.
+    It is an inline rule, so an ``@`` in code or in a URL is left alone.
     """
-    md.before_parse_hooks.append(process_mentions)
+    md.inline.register("mention", MENTION_REGEX.pattern, parse_mention, start_chars="@")
 
 
 QUOTE_ATTRIBUTION_SUFFIX = " wrote:"
