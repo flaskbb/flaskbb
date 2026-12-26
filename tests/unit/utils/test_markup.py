@@ -24,6 +24,34 @@ def test_userify():
     assert all(substring in result2 for substring in ("/user/sh4nks", "/user/flaskbb", "/user/wow"))
 
 
+@pytest.mark.parametrize(
+    "source, expected",
+    [
+        ("Use `@property` here", "<p>Use <code>@property</code> here</p>\n"),
+        ("```\n@media print {}\n```", "\n<pre><code>@media print {}\n</code></pre>\n"),
+        ("    @Override\n", "\n<pre><code>@Override</code></pre>\n"),
+        ("[docs](/topic/1/@latest)", '<p><a href="/topic/1/@latest">docs</a></p>\n'),
+        ("[docs]\n\n[docs]: /topic/1/@latest", '<p><a href="/topic/1/@latest">docs</a></p>\n'),
+        ("[by @sh4nks](/topic/1)", '<p><a href="/topic/1">by @sh4nks</a></p>\n'),
+        ("\\@sh4nks", "<p>@sh4nks</p>\n"),
+        ("Thanks!@sh4nks", '<p>Thanks!<a href="/user/sh4nks">@sh4nks</a></p>\n'),
+    ],
+)
+def test_mentions_do_not_change_other_syntax(source, expected):
+    with current_app.test_request_context():
+        assert markdown(source) == expected
+
+
+@pytest.mark.parametrize(
+    "url", ["https://www.youtube.com/@flaskbb", "https://www.npmjs.com/package/@angular/core"]
+)
+def test_mentions_do_not_change_bare_urls(url, database, default_settings, application):
+    with application.test_request_context():
+        result = markdown(f"See {url} by @sh4nks")
+
+    assert f'href="{url}">{url}</a> by <a href="/user/sh4nks">@sh4nks</a>' in result
+
+
 def test_highlighting():
     # custom block code with pygments highlighting (jus)
     b_plain = """
